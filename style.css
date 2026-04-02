@@ -1,0 +1,183 @@
+/* Reset & Cơ bản */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #cfefff, #ffffff);
+    margin: 0;
+    padding: 20px;
+    color: #003344;
+}
+
+/* Container chính */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Tiêu đề */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #004466;
+    font-size: 28px;
+}
+
+/* Vùng điều khiển: input & button */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    background-color: #f0f8ff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #cce5ff;
+}
+
+/* Input & Date */
+input[type="text"],
+input[type="date"] {
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    width: 220px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #66afe9;
+    box-shadow: 0 0 6px rgba(102, 175, 233, 0.6);
+    outline: none;
+}
+
+/* Nút */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #005fa3;
+    transform: translateY(-1px);
+}
+
+/* Nút vị trí hover */
+button[onclick="getCurrentLocationWeather()"]:hover {
+    background-color: #218838 !important;
+}
+
+/* Box hiển thị địa chỉ vị trí */
+#locationInfo {
+    background-color: #fffbe6;
+    border-left: 6px solid #ffc107;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #444;
+    font-size: 16px;
+}
+
+/* Bảng thời gian hiện tại */
+.time-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    text-align: center;
+    background-color: #e0f7fa;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+.time-grid th,
+.time-grid td {
+    padding: 12px;
+    border: 1px solid #b2ebf2;
+    font-weight: 500;
+}
+
+.time-grid th {
+    background-color: #b2ebf2;
+    color: #004d40;
+}
+
+.time-grid td {
+    background-color: #e0f7fa;
+    color: #006064;
+}
+
+/* Timeline hiển thị các khung giờ */
+#timeline {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+/* Mỗi ô thời tiết theo giờ */
+.hour-box {
+    min-width: 140px; 
+    background: #e6f7ff;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #b3e5fc;
+    transition: transform 0.2s, background-color 0.2s;
+    flex-shrink: 0; 
+}
+
+.hour-box:hover {
+    transform: scale(1.05);
+    background-color: #d0f0ff;
+}
+
+/* Icon thời tiết */
+.hour-box img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Responsive nhỏ hơn 600px */
+@media (max-width: 600px) {
+    input[type="text"],
+    input[type="date"] {
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .time-grid th,
+    .time-grid td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .hour-box {
+        font-size: 14px;
+    }
+
+    .hour-box img {
+        width: 40px;
+        height: 40px;
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dự báo thời tiết theo giờ</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Dự báo thời tiết</h1>
+
+        <section aria-label="Thời gian hiện tại">
+            <table class="time-grid">
+                <thead>
+                    <tr>
+                        <th>Thứ</th>
+                        <th>Ngày</th>
+                        <th>Tháng</th>
+                        <th>Năm</th>
+                        <th>Giờ</th>
+                        <th>Phút</th>
+                        <th>Giây</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="thu"></td>
+                        <td id="ngay"></td>
+                        <td id="thang"></td>
+                        <td id="nam"></td>
+                        <td id="gio"></td>
+                        <td id="phut"></td>
+                        <td id="giay"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="controls" aria-label="Tìm kiếm dự báo">
+            <input type="text" id="cityInput" placeholder="Nhập tên thành phố, tỉnh, huyện, xã..." aria-label="Nhập địa điểm" />
+            <input type="date" id="dateInput" aria-label="Chọn ngày muốn xem dự báo" />
+            <button onclick="getHourlyWeather()" aria-label="Xem dự báo thời tiết">Xem dự báo</button>
+            <button onclick="getCurrentLocationWeather()" aria-label="Lấy vị trí của tôi" style="background-color: #28a745;">📍 Vị trí của tôi</button>
+        </section>
+
+        <section id="locationInfo" class="location-info" aria-live="polite"></section>
+
+        <section id="timeline" class="timeline" aria-label="Thời tiết theo giờ"></section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
