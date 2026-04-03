@@ -1,0 +1,46 @@
+name: Deploy Weather App to GitHub Pages
+
+# Kích hoạt Workflow khi có lệnh push lên nhánh main
+on:
+  push:
+    branches: ["main"] # Lưu ý: Nếu nhánh của bạn tên là 'master', hãy đổi lại thành 'master'
+  
+  # Dòng này cho phép bạn bấm nút chạy thủ công (Manual trigger) từ tab Actions trên GitHub
+  workflow_dispatch:
+
+# Cấp quyền (Permissions) cần thiết để GitHub Actions có thể ghi dữ liệu lên GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Đảm bảo chỉ có 1 quá trình deploy chạy tại một thời điểm (Hủy các tiến trình cũ nếu bạn push liên tục)
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  # Tên công việc
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Clone mã nguồn từ Repo
+        uses: actions/checkout@v4
+      
+      - name: ⚙️ Cài đặt môi trường GitHub Pages
+        uses: actions/configure-pages@v4
+      
+      - name: 📦 Đóng gói toàn bộ file (HTML, CSS, JS)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Thư mục gốc '.' chứa index.html. 
+          # Nếu file index.html của bạn nằm trong thư mục khác (VD: 'public'), hãy đổi '.' thành './public'
+          path: '.'
+
+      - name: 🚀 Triển khai lên GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
